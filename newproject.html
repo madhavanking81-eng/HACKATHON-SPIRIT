@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hackathon Spirit Meter 🚀</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      color: #00f0ff;
+      text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 8px;
+      background: #00ff88;
+      color: #0a0a0a;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #00ff88, 0 0 40px #00ff88;
+    }
+
+    .card {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid #00f0ff;
+      box-shadow: 0 0 15px #00f0ff, inset 0 0 20px rgba(0, 240, 255, 0.2);
+      max-width: 350px;
+    }
+
+    .score {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #ff00ff;
+      text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+    }
+
+    .message, .badge, .tip {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      color: #00ff88;
+      text-shadow: 0 0 10px #00ff88;
+    }
+
+    img {
+      margin-top: 20px;
+      max-width: 250px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #00f0ff;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 18px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 15px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00ff88, #00f0ff, #ff00ff);
+      box-shadow: 0 0 20px #00f0ff;
+      transition: width 1s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚡ Hackathon Spirit Meter ⚡</h1>
+  <button onclick="generateSpirit()">Check Your Spirit ✨</button>
+  
+  <div id="result"></div>
+
+  <script>
+    const messages = [
+      "Code like a wizard! 🧙‍♂️",
+      "Debugging ninja mode 🥷",
+      "Hackathon beast unleashed 🦁",
+      "Coffee-powered champion ☕⚡",
+      "Brainstorming like a storm ⛈️",
+    ];
+
+    // 👉 Replace these with your own images
+    const images = [
+      "gd.jpeg",   // your Rajini meme image
+      "gd1.jpg",  // another custom image
+      "gd2.jpg"   // you can add more
+      
+    ];
+
+    const badges = [
+      { range: [0, 30], text: "💤 Sleepy Coder" },
+      { range: [31, 60], text: "⚡ Energy Booster" },
+      { range: [61, 85], text: "🔥 Debugging Guru" },
+      { range: [86, 100], text: "🏆 Hackathon Hero" }
+    ];
+
+    const tips = [
+      "💡 Drink water – hydration beats bugs!",
+      "☕ Coffee helps, but naps work better!",
+      "📝 Break big problems into small tasks.",
+      "🎶 Music can supercharge focus.",
+      "🤝 Teamwork > Solo grind!"
+    ];
+
+    function generateSpirit() {
+      const score = Math.floor(Math.random() * 101);
+      const index = Math.floor(Math.random() * messages.length);
+      const tipIndex = Math.floor(Math.random() * tips.length);
+
+      const badge = badges.find(b => score >= b.range[0] && score <= b.range[1]);
+
+      // 👉 Pick a random custom image instead of GIF
+      const imageIndex = Math.floor(Math.random() * images.length);
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = `
+        <div class="card">
+          <p class="score">Spirit Level: ${score}%</p>
+          <div class="progress-bar"><div class="progress-fill" id="bar"></div></div>
+          <p class="message">${messages[index]}</p>
+          <p class="badge">${badge.text}</p>
+          <p class="tip">${tips[tipIndex]}</p>
+          <img src="${images[imageIndex]}" alt="spirit image">
+        </div>
+      `;
+
+      // Animate progress bar
+      setTimeout(() => {
+        document.getElementById("bar").style.width = score + "%";
+      }, 100);
+    }
+  </script>
+</body>
+</html>
